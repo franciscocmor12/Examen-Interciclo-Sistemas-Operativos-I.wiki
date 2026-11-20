@@ -27,5 +27,15 @@ sudo firewall-cmd --list-services</span></code></pre><p><span>Durante las verifi
 Get-NetIPInterface -AddressFamily IPv4
 Get-NetAdapterBinding -Name "Ethernet"</span></code></pre><p><strong><span>Solución aplicada:</span></strong><span> Se revisó la configuración de red, se reinició el adaptador y se recuperó la interfaz IPv4.</span></p><p><strong><span>Resultado:</span></strong><span> El adaptador Ethernet obtuvo la dirección </span><code dir="ltr"><span>192.168.100.96</span></code><span> y la puerta de enlace </span><code dir="ltr"><span>192.168.100.1</span></code><span>.</span></p><h3><span>Incidente 2: Falta de comunicación con la máquina virtual</span></h3><p><strong><span>Problema:</span></strong><span> Windows inicialmente mostraba el mensaje </span><code dir="ltr"><span>Host de destino inaccesible</span></code><span> al intentar comunicarse con </span><code dir="ltr"><span>192.168.100.137</span></code><span>.</span></p><p><strong><span>Diagnóstico:</span></strong><span> Se revisó el adaptador puente de VirtualBox y el estado de la interfaz de red de CentOS.</span></p><p><strong><span>Solución aplicada:</span></strong><span> Se restableció el enlace de red de la máquina virtual y se comprobó nuevamente la conectividad.</span></p><p><strong><span>Resultado:</span></strong><span> Windows logró comunicarse con el servidor CentOS.</span></p><h3><span>Verificación de servicios</span></h3><p><span>Desde Windows se ejecutaron:</span></p><pre><code class="language-powershell"><span>Test-NetConnection 192.168.100.137 -Port 80
 Test-NetConnection 192.168.100.137 -Port 22</span></code></pre><p><span>Ambas comprobaciones devolvieron:</span></p><pre><code class="language-text"><span>TcpTestSucceeded : True</span></code></pre><p><span>Esto confirmó la accesibilidad de los puertos 80 y 22 en el momento de las pruebas.</span></p><h3><span>Evidencias</span></h3><p><span>Las capturas de pantalla se encuentran en el directorio </span><code dir="ltr"><span>evidencias/</span></code><span> del repositorio.</span></p><p><span>Se incluyen comprobaciones del direccionamiento IP, fallos iniciales de conectividad, restablecimiento del enlace, pruebas de ping y accesibilidad de los servicios.</span></p><!--EndFragment-->
+<h3>Referencias y evidencias</h3>
+
+<p><strong>Configuración de Ethernet:</strong></p>
+<img src="https://github.com/franciscocomor12/Examen-Interciclo-Sistemas-Operativos-I/blob/main/evidencias/01-ethernet-ip.png?raw=true" width="650">
+
+<p><strong>Error inicial de conectividad:</strong></p>
+<img src="https://github.com/franciscocomor12/Examen-Interciclo-Sistemas-Operativos-I/blob/main/evidencias/02-ping-fallido.png?raw=true" width="650">
+
+<p><strong>Conectividad restablecida:</strong></p>
+<img src="https://github.com/franciscocomor12/Examen-Interciclo-Sistemas-Operativos-I/blob/main/evidencias/05-enlace-restablecido.png?raw=true" width="650">
 </body>
 </html>
