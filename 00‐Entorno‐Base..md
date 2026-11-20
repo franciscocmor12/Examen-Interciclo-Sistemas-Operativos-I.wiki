@@ -359,31 +359,34 @@ TcpTestSucceeded : True
 
 Esto confirmó la accesibilidad de los puertos HTTP y SSH desde Windows.
 
+
 ### 4.6 Evidencias
+
+Las siguientes capturas documentan la configuración de red, los errores encontrados y las pruebas de conectividad realizadas durante la práctica.
 
 #### Configuración de Ethernet
 
-![Configuración Ethernet](https://raw.githubusercontent.com/franciscocomor12/Examen-Interciclo-Sistemas-Operativos-I/main/evidencias/01-ethernet-ip.png)
+![Configuración Ethernet](https://raw.githubusercontent.com/franciscocmor12/Examen-Interciclo-Sistemas-Operativos-I/main/evidencias/01-ethernet-ip.png)
 
 #### Error inicial de conectividad
 
-![Error de conectividad](https://raw.githubusercontent.com/franciscocomor12/Examen-Interciclo-Sistemas-Operativos-I/main/evidencias/02-ping-fallido.png)
+![Error de conectividad](https://raw.githubusercontent.com/franciscocmor12/Examen-Interciclo-Sistemas-Operativos-I/main/evidencias/02-ping-fallido.png)
 
 #### Dirección IP de CentOS
 
-![Dirección IP CentOS](https://raw.githubusercontent.com/franciscocomor12/Examen-Interciclo-Sistemas-Operativos-I/main/evidencias/03-ip-centos.png)
+![Dirección IP CentOS](https://raw.githubusercontent.com/franciscocmor12/Examen-Interciclo-Sistemas-Operativos-I/main/evidencias/03-ip-centos.png)
 
 #### Configuración del adaptador puente
 
-![Adaptador puente](https://raw.githubusercontent.com/franciscocomor12/Examen-Interciclo-Sistemas-Operativos-I/main/evidencias/04-puente-wifi.png)
+![Adaptador puente](https://raw.githubusercontent.com/franciscocmor12/Examen-Interciclo-Sistemas-Operativos-I/main/evidencias/04-puente-wifi.png)
 
 #### Conectividad restablecida
 
-![Enlace restablecido](https://raw.githubusercontent.com/franciscocomor12/Examen-Interciclo-Sistemas-Operativos-I/main/evidencias/05-enlace-restablecido.png)
+![Enlace restablecido](https://raw.githubusercontent.com/franciscocmor12/Examen-Interciclo-Sistemas-Operativos-I/main/evidencias/05-enlace-restablecido.png)
 
 #### Comunicación Windows hacia CentOS
 
-![Ping Windows CentOS](https://raw.githubusercontent.com/franciscocomor12/Examen-Interciclo-Sistemas-Operativos-I/main/evidencias/08-ping-windows-centos.png)
+![Ping Windows CentOS](https://raw.githubusercontent.com/franciscocmor12/Examen-Interciclo-Sistemas-Operativos-I/main/evidencias/08-ping-windows-centos.png)
 
 ---
 
