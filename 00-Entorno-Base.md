@@ -66,7 +66,7 @@ ping -c 10 1.1.1.1
 
 ### Instalación de CentOS y nombre del equipo
 
-<img width="1558" height="970" alt="image(20261120-172131)" src="https://github.com/user-attachments/assets/e826a96c-9ee9-473f-b4dd-1851f1ed3ff3" />
+<img width="1277" height="802" alt="Captura de pantalla 2026-11-21 113759" src="https://github.com/user-attachments/assets/20c1ded2-c7d8-48bf-b823-cb371638faf9" />
 
 
 ### Identificación de red y conectividad en terminal
