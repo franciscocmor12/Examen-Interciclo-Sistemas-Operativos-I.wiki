@@ -66,13 +66,15 @@ ping -c 10 1.1.1.1
 
 ### Instalación de CentOS y nombre del equipo
 
-![Instalación de CentOS y nombre del equipo](imagenes/evidencia-00-01.png)
+<img width="1558" height="970" alt="image(20261120-172131)" src="https://github.com/user-attachments/assets/e826a96c-9ee9-473f-b4dd-1851f1ed3ff3" />
+
 
 ### Identificación de red y conectividad en terminal
 
-![Identificación de red y conectividad en terminal](imagenes/evidencia-00-02.png)
+<img width="1177" height="588" alt="evidencia-00-02" src="https://github.com/user-attachments/assets/53059749-6a9f-4f3d-a970-7ebb2c48f6e7" />
 
 ### Directorio de respaldos creado
 
-![Directorio de respaldos creado](imagenes/evidencia-00-03.png)
+<img width="602" height="45" alt="evidencia-00-03" src="https://github.com/user-attachments/assets/f1327c92-934f-4fd6-ab8c-c2ea5cd01d23" />
+
 
