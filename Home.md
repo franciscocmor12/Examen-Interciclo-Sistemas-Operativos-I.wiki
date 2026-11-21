@@ -12,6 +12,8 @@ Páginas de la Wiki, en orden
 4. [[03-SSH]]
 5. [[04-Video-Demostrativo]]
 6. [[05-Galería-de-Evidencias]]
+
+
 Requisitos del examen
 La Wiki debe mostrar por servicio: arquitectura, configuración, seguridad SELinux/firewalld y pruebas con un error solucionado. Para modalidad individual se conserva la página de prueba CentOS identificada; para parejas se modifica la página para mostrar ambos nombres y se demuestra SCP de subida y bajada. Se debe entregar enlace público de Wiki y enlace público de video.
 
