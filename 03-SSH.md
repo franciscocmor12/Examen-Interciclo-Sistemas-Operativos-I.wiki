@@ -2,7 +2,7 @@
 > **Guía de laboratorio / Wiki de GitHub.** Comandos para CentOS Stream 9/10. Ejecutar por orden y sustituir los valores de ejemplo si cambian. Las capturas son evidencia histórica del proceso; no certifican que la instalación nueva esté terminada. No publicar contraseñas ni claves privadas.
 Datos observados en las capturas anteriores: usuario `francisco`, hostname `srv-morillo` (dominio local observado `srv-morillo.morillo.lab`), IP `192.168.100.137`, interfaz `enp0s3`. Esta IP se observó como dinámica; verificarla de nuevo antes de ejecutar.
 01 Arquitectura y Requisitos
-Paquete `openssh-server`, servicio `sshd` (no `ssh` ni `openssh` en CentOS), archivo `/etc/ssh/sshd_config`, puerto personalizado de ejemplo `2222/TCP`. Cliente Windows PowerShell, dominio `ssh.morillo.lab`.
+Paquete `openssh-server`, servicio `sshd`, archivo `/etc/ssh/sshd_config`, puerto personalizado de ejemplo `2222/TCP`. Cliente Windows PowerShell, dominio `ssh.morillo.lab`.
 02 Despliegue y Configuración
 ```bash
 sudo dnf install -y openssh-server policycoreutils-python-utils
