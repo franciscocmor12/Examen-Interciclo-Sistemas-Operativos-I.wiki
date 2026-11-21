@@ -110,21 +110,23 @@ En Windows: abrir `http://web.morillo.lab/` y `http://web.morillo.lab/logo.jpg` 
 
 ### Página original de CentOS en navegador
 
-![Página original de CentOS en navegador](imagenes/evidencia-02-01.png)
+<img width="1917" height="1078" alt="evidencia-02-01" src="https://github.com/user-attachments/assets/5a7cf783-55bd-4d1e-900a-bd842da0f6f2" />
 
 ### Página modificada con logotipos e identificación (prueba anterior)
 
-![Página modificada con logotipos e identificación (prueba anterior)](imagenes/evidencia-02-02.png)
+<img width="1280" height="682" alt="image" src="https://github.com/user-attachments/assets/85c91d2f-5609-4fc8-8cdf-59d5e230a55c" />
+
 
 ### Edición de la barra de navegación y logotipos
 
-![Edición de la barra de navegación y logotipos](imagenes/evidencia-02-03.png)
+<img width="1913" height="341" alt="evidencia-02-03" src="https://github.com/user-attachments/assets/33e705e8-3f8f-4d65-a3b1-c287f9aaf9e0" />
 
 ### Comprobaciones HTTP de Apache y archivo logo.jpg
 
-![Comprobaciones HTTP de Apache y archivo logo.jpg](imagenes/evidencia-02-04.png)
+<img width="1917" height="667" alt="evidencia-02-04" src="https://github.com/user-attachments/assets/1484019d-3582-4b60-b7fa-f74a8d9785fa" />
 
 ### Incidente: error 404 por dirección de imagen incorrecta
 
-![Incidente: error 404 por dirección de imagen incorrecta](imagenes/evidencia-02-05.png)
+<img width="1917" height="1013" alt="evidencia-02-05" src="https://github.com/user-attachments/assets/24ce420e-1d29-4914-af23-b7257a14c8ef" />
+
 
