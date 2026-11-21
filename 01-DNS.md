@@ -91,13 +91,13 @@ Para que el navegador y SSH resuelvan sin especificar servidor DNS, configurar *
 
 ### Declaración de la zona morillo.lab
 
-![Declaración de la zona morillo.lab](imagenes/evidencia-01-01.png)
+<img width="238" height="120" alt="evidencia-01-01" src="https://github.com/user-attachments/assets/1689ad21-81d4-45f2-b879-029faaf19222" />
 
 ### Archivo de zona DNS editado en nano
 
-![Archivo de zona DNS editado en nano](imagenes/evidencia-01-02.png)
+<img width="1486" height="763" alt="evidencia-01-02" src="https://github.com/user-attachments/assets/667db083-98ad-43c8-93f7-b12d616ca531" />
 
 ### Resolución de web.morillo.lab con nslookup
 
-![Resolución de web.morillo.lab con nslookup](imagenes/evidencia-01-03.png)
+<img width="847" height="242" alt="evidencia-01-03" src="https://github.com/user-attachments/assets/5f33da48-cdfe-4bd0-9a13-c46c435dd414" />
 
