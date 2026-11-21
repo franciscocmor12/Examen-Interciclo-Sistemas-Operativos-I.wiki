@@ -1,4 +1,4 @@
-# 01 — DNS con BIND (named)
+# 02 — HTTPD / Apache y página CentOS
 
 > **Guía de laboratorio / Wiki de GitHub.** Comandos para CentOS Stream 9/10. Ejecutar por orden y sustituir los valores de ejemplo si cambian. Las capturas son evidencia histórica del proceso; no certifican que la instalación nueva esté terminada. No publicar contraseñas ni claves privadas.
 
@@ -6,98 +6,125 @@
 
 ## 01 Arquitectura y Requisitos
 
-Zona de ejemplo `morillo.lab`; servidor `ns1.morillo.lab`, alias `web.morillo.lab` y `ssh.morillo.lab`, todos apuntando a `192.168.100.137` **solo si esa sigue siendo la IP real**. Paquetes: `bind`, `bind-utils`; servicio `named`; puerto 53 TCP/UDP. Archivos: `/etc/named.conf`, `/var/named/morillo.lab.zone`.
+Servicio Apache `httpd`, puerto TCP 80. Acceso desde Windows mediante `http://web.morillo.lab/`. Página predeterminada CentOS habitualmente ubicada en `/usr/share/httpd/noindex/index.html`, y raíz web `/var/www/html/`. El archivo `/usr/share/httpd/noindex/index.html` puede ser un **enlace simbólico** a `/usr/share/testpage/index.html`; comprobarlo antes de editar.
 
 ## 02 Despliegue y Configuración
 
+### A. Respaldo y reinicio limpio del contenido web
+
+**No es necesario desinstalar Apache para cambiar la página.** Si se quiere reinstalar, respaldar primero:
+
 ```bash
-sudo dnf install -y bind bind-utils
 sudo mkdir -p /root/backups_interciclo
-sudo cp -a /etc/named.conf /root/backups_interciclo/named.conf.$(date +%Y%m%d-%H%M%S).bak
-sudo nano /etc/named.conf
+sudo cp -a /var/www/html /root/backups_interciclo/html.$(date +%Y%m%d-%H%M%S)
+sudo cp -a /etc/httpd /root/backups_interciclo/httpd.$(date +%Y%m%d-%H%M%S)
+sudo systemctl stop httpd
+sudo dnf remove -y httpd httpd-core
+sudo dnf install -y httpd centos-logos-httpd
+sudo systemctl enable --now httpd
 ```
 
-En `options`, ajustar `listen-on port 53` para incluir `127.0.0.1; 192.168.100.137;` (o la IP actual), y `allow-query` para la subred autorizada, por ejemplo `localhost; 192.168.100.0/24;`. **No duplicar las directivas existentes.** Agregar al final, fuera de `options`:
+**Si el paquete `centos-logos-httpd` no existe**, comprobar `dnf search centos-logos` y los paquetes disponibles. No borrar `/usr/share/httpd` indiscriminadamente.
 
-```conf
-zone "morillo.lab" IN {
-    type master;
-    file "morillo.lab.zone";
-    allow-update { none; };
-};
+### B. Verificar qué archivo sirve Apache
+
+```bash
+ls -l /var/www/html/index.html
+ls -l /usr/share/httpd/noindex/index.html
+readlink -f /usr/share/httpd/noindex/index.html
+curl -I http://localhost/
+```
+
+Si `/var/www/html/index.html` contiene una página vacía (en una captura anterior tenía 1 byte), Apache puede mostrar blanco. **Respaldarlo y renombrarlo**, no editar a ciegas:
+
+```bash
+sudo mv /var/www/html/index.html /root/backups_interciclo/index.html.anterior.$(date +%Y%m%d-%H%M%S)
+```
+
+Si la página predeterminada ya aparece, editar su destino real:
+
+```bash
+sudo cp -a "$(readlink -f /usr/share/httpd/noindex/index.html)" /root/backups_interciclo/testpage.$(date +%Y%m%d-%H%M%S).html
+sudo nano "$(readlink -f /usr/share/httpd/noindex/index.html)"
+```
+
+### C. Cambiar solo el título y agregar logo sin reemplazar CentOS
+
+Buscar el `h1` y cambiarlo por:
+
+```html
+<h1>Francisco Morillo Torres</h1>
+```
+
+Dentro del `<nav>`, conservar **íntegra** la etiqueta `<img src="data:image/svg+xml;base64,...">` original del logo CentOS y su enlace `</a>`. **Nunca escribir puntos suspensivos dentro del `src` real.** Después de `</a>` agregar:
+
+```html
+<img src="/logo.jpg" alt="Logo UCUENCATEC"
+     style="width:110px;height:auto;margin-left:20px;background:white;padding:5px;vertical-align:middle;">
+```
+
+La imagen debe existir en `/var/www/html/logo.jpg` (desde Windows puede copiarse por SCP al directorio personal y luego instalarse):
+
+```powershell
+scp "$env:USERPROFILE\Downloads\logo.jpg" francisco@192.168.100.137:/home/francisco/
 ```
 
 ```bash
-sudo nano /var/named/morillo.lab.zone
+sudo install -m 644 /home/francisco/logo.jpg /var/www/html/logo.jpg
+sudo restorecon -v /var/www/html/logo.jpg
+curl -I http://localhost/logo.jpg
 ```
 
-```dns
-$TTL 86400
-@ IN SOA ns1.morillo.lab. admin.morillo.lab. (
-  2026112101 3600 900 604800 86400 )
-@   IN NS ns1.morillo.lab.
-ns1 IN A 192.168.100.137
-web IN A 192.168.100.137
-ssh IN A 192.168.100.137
-@   IN A 192.168.100.137
-```
-
-```bash
-sudo chown root:named /var/named/morillo.lab.zone
-sudo chmod 640 /var/named/morillo.lab.zone
-sudo restorecon -v /var/named/morillo.lab.zone
-sudo named-checkconf
-sudo named-checkzone morillo.lab /var/named/morillo.lab.zone
-sudo systemctl enable --now named
-sudo systemctl status named
-```
+**Modalidad individual:** conservar la estructura de la página CentOS y añadir únicamente la identificación personal y el logo institucional, según el enunciado.
 
 ## 03 Aseguramiento: SELinux y Firewall
 
 ```bash
-sudo firewall-cmd --permanent --add-service=dns
+sudo firewall-cmd --permanent --add-service=http
 sudo firewall-cmd --reload
-sudo firewall-cmd --list-all
+sudo restorecon -RFv /var/www/html
 getenforce
-ls -Z /var/named/morillo.lab.zone
+sudo firewall-cmd --list-all
+sudo httpd -t
+sudo systemctl restart httpd
 ```
-
-No desactivar SELinux. Si la zona se mueve a otra ruta, revisar y restaurar contexto adecuado.
 
 ## 04 Pruebas de Aceptación y Troubleshooting
 
-Desde CentOS:
-
 ```bash
-dig @127.0.0.1 web.morillo.lab +short
-dig @192.168.100.137 ssh.morillo.lab +short
+sudo systemctl status httpd
+curl -I http://localhost/
+curl -I http://localhost/logo.jpg
 ```
 
-Desde PowerShell de Windows:
+En Windows: abrir `http://web.morillo.lab/` y `http://web.morillo.lab/logo.jpg` tras configurar DNS. Presionar `Ctrl+Shift+R` para descartar caché.
 
-```powershell
-nslookup web.morillo.lab 192.168.100.137
-nslookup ssh.morillo.lab 192.168.100.137
-```
+**Incidentes reales observados:** `index.html` vacío de 1 byte provocó página blanca; la imagen original CentOS fue sustituida al modificar su etiqueta `img`; una URL con caracteres extra después de `logo.jpg` mostró 404. **Solución:** verificar ruta efectiva, restaurar `img` original completa desde respaldo/paquete, insertar una segunda `img` después de `</a>` y probar la URL exacta.
 
-Para que el navegador y SSH resuelvan sin especificar servidor DNS, configurar **en Windows** la IP del servidor CentOS como DNS de la interfaz de laboratorio (o usar resolución configurada por el administrador). Comprobar con `nslookup web.morillo.lab`.
-
-**Incidente posible:** `SERVFAIL` o `connection timed out`. **Diagnóstico:** `sudo journalctl -u named -n 40 --no-pager`, `named-checkconf`, `named-checkzone`, `firewall-cmd --list-all` y configuración DNS del cliente. Registrar el error real y la solución con captura.
+**Nota:** `curl -I` con `200 OK` verifica respuesta HTTP, no demuestra por sí solo que la página se vea bien; adjuntar captura del navegador.
 
 
 ## Capturas reales de la práctica
 
 > Estas capturas proceden de la práctica anterior. Algunas muestran errores o configuraciones temporales y no sustituyen las evidencias finales de la instalación limpia.
 
-### Declaración de la zona morillo.lab
+### Página original de CentOS en navegador
 
-![Declaración de la zona morillo.lab](imagenes/evidencia-01-01.png)
+![Página original de CentOS en navegador](imagenes/evidencia-02-01.png)
 
-### Archivo de zona DNS editado en nano
+### Página modificada con logotipos e identificación (prueba anterior)
 
-![Archivo de zona DNS editado en nano](imagenes/evidencia-01-02.png)
+![Página modificada con logotipos e identificación (prueba anterior)](imagenes/evidencia-02-02.png)
 
-### Resolución de web.morillo.lab con nslookup
+### Edición de la barra de navegación y logotipos
 
-![Resolución de web.morillo.lab con nslookup](imagenes/evidencia-01-03.png)
+![Edición de la barra de navegación y logotipos](imagenes/evidencia-02-03.png)
+
+### Comprobaciones HTTP de Apache y archivo logo.jpg
+
+![Comprobaciones HTTP de Apache y archivo logo.jpg](imagenes/evidencia-02-04.png)
+
+### Incidente: error 404 por dirección de imagen incorrecta
+
+![Incidente: error 404 por dirección de imagen incorrecta](imagenes/evidencia-02-05.png)
 
