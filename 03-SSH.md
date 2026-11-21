@@ -86,9 +86,10 @@ scp -P 2222 francisco@ssh.morillo.lab:/home/francisco/logo.jpg "$env:USERPROFILE
 
 ### Reglas de firewalld observadas
 
-![Reglas de firewalld observadas](imagenes/evidencia-03-01.png)
+<img width="578" height="301" alt="evidencia-03-01" src="https://github.com/user-attachments/assets/bc89d4fb-8555-4ce4-ba55-98e477ef38bb" />
 
 ### Incidente de transferencia SCP: archivo no encontrado
 
-![Incidente de transferencia SCP: archivo no encontrado](imagenes/evidencia-03-02.png)
+<img width="1346" height="146" alt="evidencia-03-02" src="https://github.com/user-attachments/assets/4ef82554-6bcc-45d1-add1-e925e5983604" />
+
 
