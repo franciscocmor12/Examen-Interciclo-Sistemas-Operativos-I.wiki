@@ -17,7 +17,7 @@ ip route
 nmcli con show --active
 sudo hostnamectl set-hostname srv-morillo
 hostnamectl
-ping -c 10 1.1.1.1
+ping -c 10 8.8.8.8
 sudo mkdir -p /root/backups_interciclo
 sudo chmod 700 /root/backups_interciclo
 ```
