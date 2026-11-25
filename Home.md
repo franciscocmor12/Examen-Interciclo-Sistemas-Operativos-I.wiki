@@ -1,11 +1,7 @@
 Examen práctico de interciclo — Infraestructura de servicios de red
 CentOS Stream | DNS (BIND) | HTTPD (Apache) | SSH / SCP
-
-Integrantes: Francisco Morillo y [completar segundo integrante, si corresponde].
-Guía de laboratorio / Wiki de GitHub. Comandos para CentOS Stream 9/10. Ejecutar por orden y sustituir los valores de ejemplo si cambian. Las capturas son evidencia histórica del proceso; no certifican que la instalación nueva esté terminada. No publicar contraseñas ni claves privadas.
-
-Datos observados en las capturas anteriores: usuario Francisco, hostname srv-morillo (dominio local observado srv-morillo.morillo.lab), IP 192.168.100.137, interfaz enp0s3. Esta IP se observó como dinámica; verificarla de nuevo antes de ejecutar.
-Páginas de la Wiki, en orden
+Estudiante: Francisco Morillo.
+Guía de laboratorio / Wiki de GitHub. Comandos para CentOS Stream 9/10. 
 
 1. [[00-Entorno-Base]]
 2. [[01-DNS]]
